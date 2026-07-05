@@ -1,0 +1,57 @@
+{
+  "skill_name": "echarts",
+  "evals": [
+    {
+      "id": 0,
+      "name": "grouped-bar-html",
+      "prompt": "Create an ECharts chart of our quarterly electricity generation in GWh for two plants. Jurong: Q1 820, Q2 932, Q3 901, Q4 934. Tuas: Q1 620, Q2 732, Q3 701, Q4 590. I'd like a grouped bar chart as a single HTML file I can just open in my browser.",
+      "files": [],
+      "assertions": [
+        "Produces a single self-contained .html file in the outputs directory",
+        "The HTML loads ECharts (a script tag referencing echarts, ideally v6)",
+        "Has exactly two bar series (type: 'bar'), named/legended as Jurong and Tuas",
+        "Category axis contains the four quarters (Q1-Q4); the two series carry the exact given values (820,932,901,934 and 620,732,701,590) with no altered numbers",
+        "Chart container has an explicit height AND a resize handler (ResizeObserver or window resize) is present"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "load-heatmap",
+      "prompt": "Build an ECharts heatmap to spot peak grid demand: x-axis = hour of day (0-23), y-axis = day of week (Mon-Sun), and the cell color = load in MW. Use representative sample values for now - I'll wire in the real feed later. A self-contained HTML file is great.",
+      "files": [],
+      "assertions": [
+        "Produces a single self-contained .html file in the outputs directory",
+        "Uses a heatmap series (type: 'heatmap')",
+        "Includes a visualMap component mapping load value to color (required for a heatmap to be colored)",
+        "X axis is the 24 hours (0-23) and Y axis is the 7 days Mon-Sun",
+        "Heatmap data items are [x, y, value] triples; container is sized and a resize handler is present"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "react-timeseries-zoom",
+      "prompt": "Give me a React component (using echarts-for-react) that plots time-series sensor readings - each point is a timestamp and a value - as a line chart with a zoom slider and a crosshair tooltip. It needs to resize correctly inside a flex dashboard layout. TypeScript is fine.",
+      "files": [],
+      "assertions": [
+        "Produces a React component file (.tsx/.jsx) that imports echarts-for-react",
+        "xAxis uses type: 'time' (not 'category') since points are timestamps",
+        "Includes a dataZoom slider (and optionally an inside zoom)",
+        "tooltip uses trigger: 'axis' with a cross axisPointer (crosshair)",
+        "Gives the chart an explicit height via style and resizes correctly (wrapper autoresize or notMerge handled); a line series is used"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "sankey-dark-interactive",
+      "prompt": "Create a Sankey diagram of our energy flow: fuel sources (Gas, Solar, Imported) -> Generation -> end uses (Industrial, Commercial, Residential). Put it in a dark theme, and when I hover a node, highlight the connected flows. Self-contained HTML please.",
+      "files": [],
+      "assertions": [
+        "Produces a single self-contained .html file in the outputs directory",
+        "Uses a sankey series with data (nodes) and links (source/target/value)",
+        "Nodes include all named stages: Gas, Solar, Imported, Generation, Industrial, Commercial, Residential",
+        "A dark theme is applied (dark background and/or the built-in dark theme)",
+        "Hover highlights connected flows via emphasis focus: 'adjacency'; container is sized with a resize handler"
+      ]
+    }
+  ]
+}

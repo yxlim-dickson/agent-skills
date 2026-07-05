@@ -1,0 +1,78 @@
+{
+  "skill_name": "echarts",
+  "iteration": 2,
+  "evals": [
+    {
+      "id": 0,
+      "name": "glass-fluid-revenue",
+      "prompt": "Build a revenue trend line chart (12 months \u2014 use representative sample figures I'll replace) styled as a glassmorphism card: a frosted, translucent panel over a colorful backdrop. It'll sit in one cell of a CSS grid dashboard, so it must fill its container and scale fluidly with NO hardcoded width/height. Self-contained HTML.",
+      "assertions": [
+        "Self-contained .html that loads ECharts v6 (echarts@6 CDN)",
+        "Glassmorphism is real: the container uses backdrop-filter: blur over a translucent background, sitting on a colorful page backdrop (gradient/photo/vivid color)",
+        "The chart's own backgroundColor is transparent so the frosted glass shows through",
+        "NO hardcoded pixel dimensions on the chart container \u2014 it fills its parent fluidly (height:100% / aspect-ratio / flex / vh), suitable for a grid cell",
+        "A ResizeObserver (not just window.resize) re-renders on container size change; a line series with ~12 monthly points is present"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "candlestick-axis-finesse",
+      "prompt": "Make a candlestick (OHLC) chart for about a month of daily stock prices (use sample data). Add a dataZoom so I can scrub the range, and make the axis labels genuinely clean \u2014 dates on the x-axis that don't overlap and prices on the y-axis with compact formatting and comfortable spacing from the chart edge. It should be responsive, not a fixed size. Self-contained HTML.",
+      "assertions": [
+        "Self-contained .html that loads ECharts v6 (echarts@6 CDN)",
+        "Uses a candlestick series whose data items are 4-number [open, close, low, high] tuples (correct ECharts ordering)",
+        "Includes a dataZoom to scrub the date range",
+        "Axis-label finesse: x-axis avoids overlap (hideOverlap/interval/considered rotate) AND y-axis uses comfortable spacing (grid containLabel or axisLabel.margin) and/or compact number formatting",
+        "No hardcoded pixel dimensions (fluid/responsive container) with a resize handler present"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "gantt-custom-renderitem",
+      "prompt": "Create a project Gantt chart in ECharts \u2014 a handful of tasks, each with a start and end date, drawn as horizontal bars along a time axis with task names down the side. Use representative sample tasks. Self-contained HTML, responsive.",
+      "assertions": [
+        "Self-contained .html that loads ECharts v6 (echarts@6 CDN)",
+        "Uses a custom series with a renderItem(params, api) function (the correct ECharts approach for Gantt)",
+        "A time or value x-axis and a category y-axis of task names",
+        "renderItem projects with api.coord / api.value / api.size to draw a rect spanning each task's start->end",
+        "No hardcoded pixel dimensions (fluid/responsive) with a resize handler present"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "regression-scatter-dataset",
+      "prompt": "Plot equipment temperature (deg C) vs power output (MW) as a scatter, and overlay a linear regression trend line. Compute the regression with ECharts' data-transform pipeline rather than precomputing the line yourself. Use sample readings. Self-contained, responsive HTML.",
+      "assertions": [
+        "Self-contained .html that loads ECharts v6 (echarts@6 CDN)",
+        "Uses a dataset transform of type 'ecStat:regression' (the transform pipeline, NOT a precomputed line)",
+        "echarts-stat / ecStat is loaded and its transform registered (registerTransform, or the build script --stat flag)",
+        "Has both a scatter series (raw points) and a line series (the regression trend)",
+        "No hardcoded pixel dimensions (fluid/responsive) with a resize handler present"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "react-drilldown-transition",
+      "prompt": "Give me a React + TypeScript component (echarts-for-react) showing sales by category as a bar chart. Clicking a bar should drill down into that category's sub-categories with a smooth animated transition, and there should be a way back. It must fill its flex container with no hardcoded dimensions and resize cleanly.",
+      "assertions": [
+        "React + TypeScript component (.tsx) importing echarts-for-react",
+        "A click handler (onEvents click) triggers drill-down into sub-categories",
+        "The drill transition is purposeful: uses universalTransition (object-constant morph) or replaceMerge/notMerge so old data clears cleanly",
+        "Provides a way back (drill-level state and a back affordance)",
+        "Fills its flex container with NO hardcoded pixel height (flex:1/100% + min-height:0) and adds a ResizeObserver since the wrapper only handles window resize"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "brutalist-chord-v6",
+      "prompt": "Create a chord diagram (the ECharts v6 chord series) showing collaboration volume between 5 teams. Style it in a bold brutalist aesthetic \u2014 hard edges, heavy borders, loud flat colors, monospaced type. Hovering a team should highlight just its connections. Self-contained, responsive HTML.",
+      "assertions": [
+        "Self-contained .html that loads ECharts v6 (echarts@6 CDN \u2014 the chord series is v6-only)",
+        "Uses the v6 chord series (type:'chord') with team nodes and weighted links",
+        "Brutalist aesthetic: heavy borders (3px+), hard/offset shadow with no blur, and/or monospaced type and loud flat colors",
+        "Hovering a team highlights only its connections (emphasis.focus:'adjacency')",
+        "No hardcoded pixel dimensions (fluid/responsive) with a resize handler present; 5 teams represented"
+      ]
+    }
+  ]
+}

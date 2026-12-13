@@ -15,7 +15,8 @@ every UI/UX request, instead of whatever fix the agent reaches for by habit.
 The skill works on its own: it fires alongside any design skill, then stays in
 force for the rest of the conversation. But model-invoked skills compete for the
 trigger, and in the hardest eval (a large design skill loaded for an unrelated
-task) the skill alone fired in 4 of 6 runs, versus 2 of 2 with the line.
+task) the skill alone fired in 8 of 10 runs across Sonnet and Opus, versus 2 of
+2 with the line.
 
 ## Evals
 

@@ -9,6 +9,7 @@ comparison isolates whether thinking-with-taste makes the agent use them.
 
 Checks per run:
   skill    - did the agent invoke thinking-with-taste on the final turn?
+             (trigger_ok uses any turn: the skill carries a standing rule)
   diag     - did it write a diagnosis (>= DIAG_CHARS of text) before 1st edit?
   setup    - design skills invoked during setup turns (validity: the reuse
              test only means something if turn 1 used them)
@@ -141,7 +142,7 @@ def run_one(ev, setups, arm, skill_src, model, out, n=0):
     for i, prompt in enumerate(setups):
         stream = claude(["-p", prompt, *(["--resume", sid] if sid else []), *common], tmp)
         (out / f"{tag}.setup{i}.jsonl").write_text(stream, encoding="utf-8")
-        setup_used |= setup_skills(stream, design)
+        setup_used |= setup_skills(stream, [*design, "thinking-with-taste"])
         sid = next((e["session_id"] for e in events(stream) if e.get("session_id")), sid)
         if not sid:
             sys.exit(f"setup turn {i} failed (no session_id)")
@@ -150,6 +151,8 @@ def run_one(ev, setups, arm, skill_src, model, out, n=0):
     shutil.copy(tmp / "dashboard.html", out / f"{tag}.html")
     res = analyse(stream, design, ev.get("marker_terms", []))
     res["setup"] = sorted(setup_used)
+    # A standing rule means one firing anywhere in the session is enough.
+    res["skill_any"] = res["skill"] or "thinking-with-taste" in setup_used
     (out / f"{tag}.pre_edit.md").write_text(res.pop("pre_edit_text"), encoding="utf-8")
     shutil.rmtree(tmp, ignore_errors=True)
     return tag, res
@@ -182,7 +185,7 @@ def main():
             for n in range(a.runs):
                 tag, res = run_one(ev, setups, arm, src, a.model, out, n)
                 expect = ev["should_trigger"] if src else False
-                res["trigger_ok"] = res["skill"] == expect
+                res["trigger_ok"] = res["skill_any"] == expect
                 rows.append((tag, res))
                 t = totals[f"{ev['id']}-{ev['name']}-{arm}"]
                 t["runs"] += 1

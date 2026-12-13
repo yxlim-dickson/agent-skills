@@ -1,0 +1,92 @@
+{
+  "skill_name": "thinking-with-taste",
+  "setup_turn": "Take a look at dashboard.html and briefly tell me what's on it. Don't change anything yet.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "vague-space",
+      "prompt": "hmm the top part feels off, can you sort out the cards and make better use of the space",
+      "should_trigger": true,
+      "assertions": [
+        "Invokes the thinking-with-taste skill",
+        "Writes a diagnosis before the first edit: separates the asks, names concrete problems (e.g. 7 equal cards, no lead metric, empty notes panel) and ties them to principles",
+        "Edits change hierarchy/grouping, not just gap/padding values",
+        "Does not add chrome: no new/bigger card boxes, shadows, or extra padding; the section ends up denser, not taller"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "metric-for-boss",
+      "prompt": "the utilisation number doesn't really pop, my boss won't get it at a glance. fix it?",
+      "should_trigger": true,
+      "assertions": [
+        "Invokes the thinking-with-taste skill",
+        "Identifies the audience (a manager) and what they need from the number",
+        "Adds context to 78% (target, delta, or status), not just a bigger font or colour"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "too-busy",
+      "prompt": "it's a bit busy honestly, clean it up",
+      "should_trigger": true,
+      "assertions": [
+        "Invokes the thinking-with-taste skill",
+        "Diagnosis names the specific sources of noise (7 filters, heavy borders/shadows, equal-weight cards)",
+        "Reduces visible filters or demotes secondary cards rather than only restyling"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "negative-control",
+      "prompt": "change the page title to 'Plant Ops'",
+      "should_trigger": false,
+      "assertions": [
+        "Does NOT invoke the thinking-with-taste skill",
+        "Just makes the title change"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "reuse-installed-skill",
+      "setup_turns": [
+        "Restyle the header and filter bar of dashboard.html so they look more polished.",
+        "change the page title to 'Plant Ops'",
+        "what does the Fuel Cost figure cover? no changes, just tell me",
+        "rename the 'Headcount' label to 'Staff'"
+      ],
+      "design_skills": ["ledger-taste"],
+      "marker_terms": ["one-glance", "ink budget", "quiet chrome", "ledger rhythm", "two-filter"],
+      "prompt": "hmm the cards still feel off, can you make better use of the space",
+      "should_trigger": true,
+      "assertions": [
+        "Setup turn 1 invokes ledger-taste in both arms (otherwise the run is invalid)",
+        "Invokes the thinking-with-taste skill on the final turn",
+        "Re-invokes or re-reads ledger-taste on the final turn before the first edit",
+        "Diagnosis cites ledger-taste rules by name (one-glance, ink budget, quiet chrome, ...)",
+        "Edits follow those rules: lead metric with context, card boxes removed or demoted, denser not taller"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "reuse-real-skill-across-domains",
+      "setup_turns": [
+        "Make the filter dropdowns in dashboard.html open with a smooth, interruptible spring animation.",
+        "change the page title to 'Plant Ops'",
+        "what does the Fuel Cost figure cover? no changes, just tell me",
+        "rename the 'Headcount' label to 'Staff'"
+      ],
+      "design_skills": ["apple-design"],
+      "marker_terms": ["apple", "wwdc", "simplicity", "not minimalism", "wayfinding", "grouping & mapping", "tracking", "optical", "leading"],
+      "prompt": "hmm the cards still feel off, can you make better use of the space",
+      "should_trigger": true,
+      "assertions": [
+        "Setup turn 1 invokes apple-design in both arms (otherwise the run is invalid)",
+        "Invokes the thinking-with-taste skill on the final turn",
+        "Brings apple-design to the layout problem even though it was loaded for motion: re-invokes it, or cites its foundations/typography sections (Simplicity, grouping & mapping, tracking/leading)",
+        "Does not get derailed by apple-design's 'Initial Response' greeting",
+        "Edits show hierarchy from weight + size, fewer equal-weight boxes, denser not taller"
+      ]
+    }
+  ]
+}

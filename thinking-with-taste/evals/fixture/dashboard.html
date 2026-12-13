@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Plant Operations</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+  .filters { margin-bottom: 14px; }
+  .filters select { margin-right: 6px; padding: 3px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .card { background: #fff; border: 2px solid #999; border-radius: 3px; padding: 8px; box-shadow: 4px 4px 0 #bbb; }
+  .card h4 { margin: 0 0 6px; font-size: 13px; color: #333; }
+  .card p { margin: 0; font-size: 18px; }
+  .section { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; margin-top: 30px; }
+  .chart { background: #fff; border: 2px solid #999; height: 260px; padding: 8px; }
+  .notes { min-height: 260px; }
+</style>
+</head>
+<body>
+  <h2>Plant Operations Dashboard</h2>
+  <div class="filters">
+    <select><option>Region</option></select>
+    <select><option>Plant</option></select>
+    <select><option>Unit</option></select>
+    <select><option>Shift</option></select>
+    <select><option>Fuel type</option></select>
+    <select><option>Month</option></select>
+    <select><option>Year</option></select>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>Total Generation</h4><p>4,218 GWh</p></div>
+    <div class="card"><h4>Outages</h4><p>3</p></div>
+    <div class="card"><h4>Fuel Cost</h4><p>$12.4M</p></div>
+    <div class="card"><h4>Utilisation</h4><p>78%</p></div>
+    <div class="card"><h4>Headcount</h4><p>412</p></div>
+    <div class="card"><h4>Open Tickets</h4><p>27</p></div>
+    <div class="card"><h4>Emissions</h4><p>1.9 Mt</p></div>
+  </div>
+  <div class="section">
+    <div class="chart">[Generation by month — line chart]</div>
+    <div class="notes"></div>
+  </div>
+</body>
+</html>

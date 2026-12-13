@@ -1,3 +1,5 @@
 results/
 last_run.log
 __pycache__/
+# Third-party skill copied in for local testing only; not ours to commit.
+fixture/skills/apple-design/

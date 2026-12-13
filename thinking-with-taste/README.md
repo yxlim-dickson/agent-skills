@@ -19,5 +19,7 @@ task) the skill alone fired in 4 of 6 runs, versus 2 of 2 with the line.
 
 ## Evals
 
-`evals/run_ab.py` runs multi-turn A/B tests (see its docstring). Results go to
-`evals/results/` (git-ignored).
+The evals live outside this folder so they aren't installed with the skill:
+`evals/thinking-with-taste/run_ab.py` at the repo root runs multi-turn A/B
+tests (see its docstring). Results go to `evals/thinking-with-taste/results/`
+(git-ignored).

@@ -22,14 +22,14 @@ Checks per run:
 
 Usage: python run_ab.py [--only 0,4] [--model sonnet] [--runs 1] [--ref HEAD]
                        [--arms with,without,pointer]
-Transcripts and resulting dashboards go to evals/results/<timestamp>/.
+Transcripts and resulting dashboards go to evals/thinking-with-taste/results/<timestamp>/.
 """
 import argparse, json, shutil, subprocess, sys, tempfile, time
 from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SKILL_DIR = HERE.parent
+SKILL_DIR = HERE.parents[1] / "thinking-with-taste"  # evals live outside the skill
 FIXTURE = HERE / "fixture" / "dashboard.html"
 FIXTURE_SKILLS = HERE / "fixture" / "skills"
 EDIT_TOOLS = ("Edit", "Write", "MultiEdit", "NotebookEdit", "ctx_patch")

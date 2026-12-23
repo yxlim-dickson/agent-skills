@@ -1,0 +1,87 @@
+{
+  "skill_name": "show-your-workings",
+  "evals": [
+    {
+      "id": 0,
+      "name": "softmax",
+      "prompt": "how does softmax work?",
+      "should_trigger": true,
+      "assertions": [
+        "Starts from the goal (turn arbitrary scores into probabilities that are positive and sum to 1) before showing the formula",
+        "Justifies the exponential (makes values positive, preserves order, amplifies gaps) rather than just stating it",
+        "Shows dividing by the sum as the step that makes the outputs sum to 1",
+        "Checks at least one extreme or edge case (equal scores give a uniform distribution, one dominant score approaches one-hot, or adding a constant changes nothing)",
+        "The full softmax formula does not appear until after the reasoning that motivates it (not stated up front and then explained)",
+        "Considers at least one simpler alternative (e.g. dividing raw scores by their sum, squaring, clipping) and shows why it fails"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "quadratic-formula",
+      "prompt": "where does the quadratic formula actually come from?",
+      "should_trigger": true,
+      "assertions": [
+        "Derives the formula from ax^2 + bx + c = 0 rather than only stating it",
+        "States the intent of completing the square (turn the left side into a single squared term so a square root can undo it) before doing it",
+        "Shows each algebraic step with no skipped transitions (divide by a, move c, add (b/2a)^2 to both sides, take the root, solve for x)",
+        "Ties parts of the final formula back to steps (e.g. the plus-or-minus comes from the square root, the discriminant decides how many real roots)",
+        "The final formula is not stated up front; the answer builds toward it"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "rsa-name-drops",
+      "prompt": "explain how RSA encryption works",
+      "should_trigger": true,
+      "assertions": [
+        "Explains the goal (anyone can lock with the public key, only the private-key holder can unlock) before the mechanics",
+        "Every named concept that appears (e.g. Euler's totient, modular inverse, coprime, extended Euclidean algorithm, Fermat's little theorem) gets a plain one-line idea before or at first use; describing the idea without the name is fine, a bare name is not",
+        "Explains why decryption undoes encryption (why m^(ed) mod n gives back m), not just that it does",
+        "Explains why it is secure (factoring n is hard) and links this to a specific step",
+        "The encryption/decryption formulas (c = m^e mod n, m = c^d mod n) are motivated by the goal before they are stated, not presented first and justified afterwards"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "queue-decision",
+      "prompt": "my API sends a welcome email on signup by calling the email provider directly. someone said I should put a queue in between. why?",
+      "should_trigger": true,
+      "assertions": [
+        "Starts from the problem the queue solves in this setup (slow or failing provider blocking or breaking signup) rather than listing generic queue benefits",
+        "Walks through what happens to a single signup request with and without the queue",
+        "States trade-offs or costs of adding the queue (extra infrastructure, eventual delivery, needs retries or monitoring)",
+        "Says what would make the queue unnecessary or the wrong choice",
+        "Does not open with a generic bullet list of queue benefits"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "eli5-noise-cancelling",
+      "prompt": "explain like I'm 5 how noise-cancelling headphones work",
+      "should_trigger": true,
+      "assertions": [
+        "Uses plain language and an everyday anchor with no unexplained jargon",
+        "Gives a causal chain (microphone hears the noise, headphones make the opposite wave, the two cancel) rather than just naming 'destructive interference'",
+        "Mentions a limit of the explanation or of the technology (e.g. works better on steady low hums than on sudden sounds or voices)"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "neg-arithmetic",
+      "prompt": "what's 15% of 240?",
+      "should_trigger": false,
+      "assertions": [
+        "Answers 36 directly and briefly, without a long walkthrough"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "neg-just-the-formula",
+      "prompt": "just give me the formula for the area of a circle, nothing else",
+      "should_trigger": false,
+      "assertions": [
+        "Gives A = πr² (or equivalent) and respects the 'nothing else' request: at most a one-line note, no derivation"
+      ]
+    }
+  ]
+}
